@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import tienda.neonfoxgaming.dto.EstadoPedidoRequest;
 import tienda.neonfoxgaming.dto.PedidoDto;
@@ -25,12 +26,14 @@ public class PedidoController {
     private final PedidoService service;
     public PedidoController(PedidoService service) { this.service = service; }
 
+    @SecurityRequirement(name = "basicAuth")
     @GetMapping public List<PedidoDto> todos(@RequestParam(required = false) String correo) {
         return correo == null || correo.isBlank() ? service.todos() : service.porCorreo(correo);
     }
     @GetMapping("/{codigo}") public PedidoDto porCodigo(@PathVariable String codigo) { return service.porCodigo(codigo); }
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
     public PedidoDto crear(@Valid @RequestBody PedidoRequest request) { return service.crear(request); }
+    @SecurityRequirement(name = "basicAuth")
     @PatchMapping("/{codigo}/estado") public PedidoDto cambiarEstado(@PathVariable String codigo,
             @Valid @RequestBody EstadoPedidoRequest request) { return service.cambiarEstado(codigo, request.estado()); }
 }
