@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import tienda.neonfoxgaming.dto.CategoriaDto;
 import tienda.neonfoxgaming.dto.CategoriaRequest;
@@ -26,11 +27,14 @@ public class CategoriaController {
 
     @GetMapping public List<CategoriaDto> todas() { return service.todas(); }
     @GetMapping("/{id}") public CategoriaDto porId(@PathVariable Long id) { return service.porId(id); }
+    @SecurityRequirement(name = "basicAuth")
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
     public CategoriaDto crear(@Valid @RequestBody CategoriaRequest request) { return service.crear(request); }
+    @SecurityRequirement(name = "basicAuth")
     @PutMapping("/{id}") public CategoriaDto actualizar(@PathVariable Long id, @Valid @RequestBody CategoriaRequest request) {
         return service.actualizar(id, request);
     }
+    @SecurityRequirement(name = "basicAuth")
     @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminar(@PathVariable Long id) { service.eliminar(id); }
 }

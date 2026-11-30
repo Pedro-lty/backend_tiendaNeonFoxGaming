@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import tienda.neonfoxgaming.assembler.CategoriaModelAssembler;
 import tienda.neonfoxgaming.dto.CategoriaDto;
@@ -39,16 +40,19 @@ public class CategoriaController {
     }
     @GetMapping(value = "/{id}", produces = MediaTypes.HAL_JSON_VALUE)
     public EntityModel<CategoriaDto> porId(@PathVariable Long id) { return assembler.toModel(service.porId(id)); }
+    @SecurityRequirement(name = "basicAuth")
     @PostMapping(produces = MediaTypes.HAL_JSON_VALUE)
     public ResponseEntity<EntityModel<CategoriaDto>> crear(@Valid @RequestBody CategoriaRequest request) {
         CategoriaDto creado = service.crear(request);
         return ResponseEntity.created(linkTo(methodOn(CategoriaController.class).porId(creado.id())).toUri())
                 .body(assembler.toModel(creado));
     }
+    @SecurityRequirement(name = "basicAuth")
     @PutMapping(value = "/{id}", produces = MediaTypes.HAL_JSON_VALUE)
     public EntityModel<CategoriaDto> actualizar(@PathVariable Long id, @Valid @RequestBody CategoriaRequest request) {
         return assembler.toModel(service.actualizar(id, request));
     }
+    @SecurityRequirement(name = "basicAuth")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         service.eliminar(id); return ResponseEntity.noContent().build();

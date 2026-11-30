@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import tienda.neonfoxgaming.assembler.UsuarioModelAssembler;
 import tienda.neonfoxgaming.dto.UsuarioDto;
@@ -26,6 +27,7 @@ import tienda.neonfoxgaming.service.UsuarioService;
 
 @RestController("usuarioControllerV2")
 @RequestMapping("/api/v2/usuarios")
+@SecurityRequirement(name = "basicAuth")
 public class UsuarioController {
     private final UsuarioService service;
     private final UsuarioModelAssembler assembler;

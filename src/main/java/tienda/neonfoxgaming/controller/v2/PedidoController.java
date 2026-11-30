@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import tienda.neonfoxgaming.assembler.PedidoModelAssembler;
 import tienda.neonfoxgaming.dto.EstadoPedidoRequest;
@@ -33,6 +34,7 @@ public class PedidoController {
     public PedidoController(PedidoService service, PedidoModelAssembler assembler) {
         this.service = service; this.assembler = assembler;
     }
+    @SecurityRequirement(name = "basicAuth")
     @GetMapping(produces = MediaTypes.HAL_JSON_VALUE)
     public CollectionModel<EntityModel<PedidoDto>> todos(@RequestParam(required = false) String correo) {
         List<PedidoDto> pedidos = correo == null || correo.isBlank() ? service.todos() : service.porCorreo(correo);
@@ -47,6 +49,7 @@ public class PedidoController {
         return ResponseEntity.created(linkTo(methodOn(PedidoController.class).porCodigo(creado.codigo())).toUri())
                 .body(assembler.toModel(creado));
     }
+    @SecurityRequirement(name = "basicAuth")
     @PatchMapping(value = "/{codigo}/estado", produces = MediaTypes.HAL_JSON_VALUE)
     public EntityModel<PedidoDto> cambiarEstado(@PathVariable String codigo,
             @Valid @RequestBody EstadoPedidoRequest request) {

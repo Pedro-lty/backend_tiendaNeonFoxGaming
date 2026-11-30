@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import tienda.neonfoxgaming.dto.ProductoDto;
 import tienda.neonfoxgaming.dto.ProductoRequest;
 import tienda.neonfoxgaming.service.ProductoService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 
 @RestController("productoControllerV1")
@@ -25,16 +26,26 @@ public class ProductoController {
     private final ProductoService service;
     public ProductoController(ProductoService service) { this.service = service; }
 
-    @GetMapping public List<ProductoDto> todos() { return service.todos(); }
-    @GetMapping("/stock-critico") public List<ProductoDto> stockCritico(@RequestParam(defaultValue = "5") int umbral) {
-        return service.stockCritico(umbral);
-    }
-    @GetMapping("/{id}") public ProductoDto porId(@PathVariable Long id) { return service.porId(id); }
+    @GetMapping public List<ProductoDto> todos()
+    { return service.todos(); }
+
+    @GetMapping("/stock-critico") public List<ProductoDto> stockCritico(@RequestParam(defaultValue = "5") int umbral)
+    { return service.stockCritico(umbral);}
+
+    @GetMapping("/{id}") public ProductoDto porId(@PathVariable Long id)
+    { return service.porId(id); }
+
+    @SecurityRequirement(name = "basicAuth")
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
-    public ProductoDto crear(@Valid @RequestBody ProductoRequest request) { return service.crear(request); }
-    @PutMapping("/{id}") public ProductoDto actualizar(@PathVariable Long id, @Valid @RequestBody ProductoRequest request) {
-        return service.actualizar(id, request);
-    }
+    public ProductoDto crear(@Valid @RequestBody ProductoRequest request)
+    { return service.crear(request); }
+
+    @SecurityRequirement(name = "basicAuth")
+    @PutMapping("/{id}") public ProductoDto actualizar(@PathVariable Long id, @Valid @RequestBody ProductoRequest request)
+    { return service.actualizar(id, request); }
+
+    @SecurityRequirement(name = "basicAuth")
     @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void eliminar(@PathVariable Long id) { service.eliminar(id); }
+    public void eliminar(@PathVariable Long id)
+    { service.eliminar(id); }
 }

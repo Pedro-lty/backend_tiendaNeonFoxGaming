@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import tienda.neonfoxgaming.dto.UsuarioDto;
 import tienda.neonfoxgaming.dto.UsuarioRequest;
@@ -20,18 +21,29 @@ import tienda.neonfoxgaming.service.UsuarioService;
 
 @RestController("usuarioControllerV1")
 @RequestMapping("/api/v1/usuarios")
+@SecurityRequirement(name = "basicAuth")
 public class UsuarioController {
     private final UsuarioService service;
     public UsuarioController(UsuarioService service) { this.service = service; }
 
-    @GetMapping public List<UsuarioDto> todos() { return service.todos(); }
-    @GetMapping("/{id}") public UsuarioDto porId(@PathVariable Long id) { return service.porId(id); }
-    @GetMapping("/email/{email}") public UsuarioDto porEmail(@PathVariable String email) { return service.porEmail(email); }
+    @GetMapping public List<UsuarioDto> todos()
+        { return service.todos(); }
+
+
+    @GetMapping("/{id}") public UsuarioDto porId(@PathVariable Long id)
+        { return service.porId(id); }
+
+
+    @GetMapping("/email/{email}") public UsuarioDto porEmail(@PathVariable String email)
+        { return service.porEmail(email); }
+
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
-    public UsuarioDto crear(@Valid @RequestBody UsuarioRequest request) { return service.crear(request); }
-    @PutMapping("/{id}") public UsuarioDto actualizar(@PathVariable Long id, @Valid @RequestBody UsuarioRequest request) {
-        return service.actualizar(id, request);
-    }
+    public UsuarioDto crear(@Valid @RequestBody UsuarioRequest request)
+        { return service.crear(request); }
+
+    @PutMapping("/{id}") public UsuarioDto actualizar(@PathVariable Long id, @Valid @RequestBody UsuarioRequest request)
+    { return service.actualizar(id, request);}
+    
     @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminar(@PathVariable Long id) { service.eliminar(id); }
 }
